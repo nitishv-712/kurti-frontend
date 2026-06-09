@@ -1,26 +1,356 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ===== KURTI PAJAMA — CANDY JOYFUL POP DESIGN SYSTEM ===== */
+/* Vibrant, bouncy, playful ethnic wear – Stitch design */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Primary Palette ── */
+  --color-primary:            #e040a0;
+  --color-on-primary:         #ffffff;
+  --color-primary-container:  #f080c0;
+  --color-on-primary-container: #2e1a28;
+  --color-primary-fixed:      #ffd6ee;
+  --color-primary-fixed-dim:  #f0a0cc;
+  --color-inverse-primary:    #f0a0cc;
+
+  /* ── Secondary Palette ── */
+  --color-secondary:            #7c52aa;
+  --color-on-secondary:         #ffffff;
+  --color-secondary-container:  #eedcff;
+  --color-on-secondary-container: #2e2040;
+  --color-secondary-fixed:      #eedcff;
+  --color-secondary-fixed-dim:  #c8a8e8;
+
+  /* ── Tertiary Palette ── */
+  --color-tertiary:            #0096cc;
+  --color-on-tertiary:         #ffffff;
+  --color-tertiary-container:  #40c0ee;
+  --color-on-tertiary-container: #00334d;
+  --color-tertiary-fixed:      #c8eaff;
+  --color-tertiary-fixed-dim:  #80d0f0;
+
+  /* ── Surface & Background ── */
+  --color-background:                #fef7ff;
+  --color-on-background:             #2e1a28;
+  --color-surface:                   #fef7ff;
+  --color-on-surface:                #2e1a28;
+  --color-surface-variant:           #f2e8f2;
+  --color-on-surface-variant:        #604868;
+  --color-surface-container-lowest:  #ffffff;
+  --color-surface-container-low:     #fbf2fb;
+  --color-surface-container:         #f8eef8;
+  --color-surface-container-high:    #f2e8f2;
+  --color-surface-container-highest: #ece2ec;
+  --color-surface-bright:            #fef7ff;
+  --color-surface-dim:               #e0d6e0;
+  --color-surface-tint:              #e040a0;
+  --color-inverse-surface:           #2e1a28;
+  --color-inverse-on-surface:        #fef7ff;
+
+  /* ── Outline ── */
+  --color-outline:         #907898;
+  --color-outline-variant: #dcc8e0;
+
+  /* ── Error ── */
+  --color-error:           #e53e3e;
+  --color-on-error:        #ffffff;
+  --color-error-container: #ffe8e8;
+  --color-on-error-container: #9b1c1c;
+
+  /* ── Legacy aliases for backward compat ── */
+  --color-ivory:     #fef7ff;
+  --color-cream:     #fbf2fb;
+  --color-beige:     #f2e8f2;
+  --color-sand:      #dcc8e0;
+  --color-gold:      #e040a0;
+  --color-gold-light: #f080c0;
+  --color-gold-dark: #c0208a;
+  --color-charcoal:  #2e1a28;
+  --color-soft-black:#2e1a28;
+  --color-warm-gray: #604868;
+  --color-white:     #ffffff;
+
+  /* ── Typography ── */
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-heading: "DM Sans", system-ui, sans-serif;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+  --font-accent:  "DM Sans", system-ui, sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-pill: 9999px;
+  --radius-card: 1rem;
+  --radius-lg:   2rem;
+  --radius-xl:   3rem;
+
+  /* ── Spacing Scale ── */
+  --spacing-18:  4.5rem;
+  --spacing-88:  22rem;
+  --spacing-100: 25rem;
+  --spacing-120: 30rem;
+
+  /* ── Easing ── */
+  --ease-bouncy:     cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxury:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce:     cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ── Shadows ── */
+  --shadow-soft:     0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-card:     0 4px 16px rgba(224, 64, 160, 0.12);
+  --shadow-elevated: 0 8px 24px rgba(224, 64, 160, 0.2);
+  --shadow-primary:  0 4px 16px rgba(224, 64, 160, 0.3);
+  --shadow-secondary:0 4px 12px rgba(124, 82, 170, 0.2);
+  --shadow-tertiary: 0 4px 12px rgba(0, 150, 204, 0.2);
+  --shadow-gold:     0 4px 24px rgba(224, 64, 160, 0.15);
+
+  /* ── Animations ── */
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+  --animate-fade-in: fadeIn 0.8s var(--ease-out-expo) forwards;
+  --animate-slide-up: slideUp 0.7s var(--ease-out-expo) forwards;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-bounce-in: bounceIn 0.5s var(--ease-spring) forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── CSS Custom Properties ── */
+:root {
+  --background: #fef7ff;
+  --foreground: #2e1a28;
+  --navbar-height: 72px;
+  --announcement-height: 40px;
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p { line-height: 1.75; }
+
+/* ── Selection ── */
+::selection {
+  background-color: rgba(240, 128, 192, 0.25);
+  color: #2e1a28;
+}
+::-moz-selection {
+  background-color: rgba(240, 128, 192, 0.25);
+  color: #2e1a28;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #dcc8e0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #e040a0; }
+
+/* ── Focus Styles ── */
+*:focus-visible {
+  outline: 2px solid #e040a0;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ── Keyframes ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bounceIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes pulse-pink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 64, 160, 0.3); }
+  50%       { box-shadow: 0 0 0 10px rgba(224, 64, 160, 0); }
+}
+
+@keyframes gradient-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Skeleton Loading ── */
+.skeleton {
+  background: linear-gradient(90deg, #f2e8f2 25%, #eedcff 37%, #f2e8f2 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ── Pink Gradient Text ── */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #e040a0 0%, #7c52aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Bouncy Hover ── */
+.bouncy-hover {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.bouncy-hover:hover {
+  transform: scale(1.03);
+}
+.bouncy-hover:active {
+  transform: scale(0.97);
+}
+
+/* ── Glass Effect ── */
+.glass {
+  background: rgba(254, 247, 255, 0.88);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(220, 200, 224, 0.4);
+}
+
+/* ── Product Card Hover ── */
+.product-card-hover {
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+.product-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(224, 64, 160, 0.15);
+}
+
+/* ── Image Zoom Container ── */
+.img-zoom-container { overflow: hidden; }
+.img-zoom-container img,
+.img-zoom-container > div {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-container:hover img,
+.img-zoom-container:hover > div {
+  transform: scale(1.06);
+}
+
+/* ── Pill Button Shine ── */
+.btn-primary-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary-shine::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-primary-shine:hover::before { left: 100%; }
+
+/* ── Classic Container ── */
+.container-luxury {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+@media (min-width: 768px)  { .container-luxury { padding: 0 2rem; } }
+@media (min-width: 1280px) { .container-luxury { padding: 0 3rem; } }
+
+/* ── Hide scrollbar utility ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Aspect Ratio for Product Images ── */
+.aspect-product { aspect-ratio: 3/4; }
+.aspect-hero    { aspect-ratio: 16/9; }
+@media (max-width: 768px) { .aspect-hero { aspect-ratio: 4/3; } }
+
+/* ── Editorial underline link ── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #e040a0;
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ── Subtle border separator ── */
+.border-subtle { border-color: rgba(220, 200, 224, 0.5); }
+
+/* ── Pill Badge / Tag ── */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Tinted Shadows ── */
+.shadow-primary   { box-shadow: 0 4px 16px rgba(224, 64, 160, 0.3); }
+.shadow-secondary { box-shadow: 0 4px 12px rgba(124, 82, 170, 0.2); }
+.shadow-tertiary  { box-shadow: 0 4px 12px rgba(0, 150, 204, 0.2); }
+
+/* ── Pulse Animation ── */
+.animate-pulse-pink { animation: pulse-pink 2s ease-in-out infinite; }
+
+/* ── Marquee ── */
+.marquee-wrapper {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.marquee-inner {
+  display: inline-flex;
+  animation: marquee 25s linear infinite;
 }
